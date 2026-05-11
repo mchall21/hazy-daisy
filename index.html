@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hazy Daisy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <h1 class="title">Hazy Daisy</h1>
+    <canvas id="menu-sprite" width="240" height="300"></canvas>
+    <div class="menu-buttons">
+      <button class="big-btn" data-mode="follow">Follow Along</button>
+      <button class="big-btn" data-mode="words">My Words</button>
+    </div>
+    <p class="subtitle">Type along to read &amp; learn!</p>
+    <div class="cardputer-row">
+      <button id="cardputer-btn" class="ble-btn">🎮 Connect Cardputer</button>
+      <span id="cardputer-status"></span>
+    </div>
+  </div>
+
+  <div id="follow" class="screen hidden">
+    <button class="back-btn" data-back>&larr; Menu</button>
+    <canvas id="story-canvas" width="640" height="360"></canvas>
+    <div class="sentence" id="story-sentence"></div>
+    <input id="story-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+    <div class="progress" id="story-progress"></div>
+  </div>
+
+  <div id="words" class="screen hidden">
+    <button class="back-btn" data-back>&larr; Menu</button>
+    <canvas id="words-canvas" width="640" height="360"></canvas>
+    <div class="words-prompt">Type a word!</div>
+    <input id="words-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+    <div class="discovered">Words you know: <span id="discovered-count">0</span></div>
+  </div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/stories/hazy-daisy-princess.js"></script>
+  <script src="js/follow-along.js"></script>
+  <script src="js/my-words.js"></script>
+  <script src="js/cardputer-link.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
