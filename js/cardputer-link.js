@@ -90,8 +90,54 @@ const CARDPUTER = (() => {
     }
     if (msg.cmd === 'key') {
       dispatchKey(msg.key);
+    } else if (msg.cmd === 'motion') {
+      handleMotionMsg(msg);
     }
     // ignore hello / status / heartbeat
+  }
+
+  // Convert a motion message to {tiltUp, tiltSide} in [-1,1] and broadcast.
+  //   tiltUp  : +1 = device held/tilted up (nose up), -1 = down
+  //   tiltSide: +1 = tilted right,            -1 = tilted left
+  // Accepts either pre-normalized {tiltUp,tiltSide} or raw accel {ax,ay,az}.
+  function handleMotionMsg(msg) {
+    let tiltUp, tiltSide;
+    if (typeof msg.tiltUp === 'number') {
+      tiltUp = msg.tiltUp;
+      tiltSide = msg.tiltSide || 0;
+    } else {
+      const ax = msg.ax || 0, ay = msg.ay || 0, az = msg.az || 0;
+      const pitch = Math.atan2(-ax, Math.hypot(ay, az)); // nose up/down
+      const roll = Math.atan2(ay, az);                   // left/right
+      tiltUp = clamp(pitch / (Math.PI / 2), -1, 1);
+      tiltSide = clamp(roll / (Math.PI / 2), -1, 1);
+    }
+    dispatchMotion({ tiltUp, tiltSide });
+  }
+
+  // Public test hook: simulate the device sending one accel sample, so the
+  // theremin/dance can be exercised without a physical Cardputer.
+  //   CARDPUTER.injectMotion(-0.95, 0, 0.3)  // tilt nose UP
+  function injectMotion(ax, ay, az) {
+    handleMotionMsg({ cmd: 'motion', ax, ay, az });
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  // Games register handlers to receive motion. We BROADCAST to every
+  // registered handler (not just the last one) because multiple games
+  // — theremin and dance — each subscribe at init time. Each handler
+  // gates on its own `running` flag, so only the active screen reacts.
+  const motionHandlers = [];
+  function onMotion(fn) {
+    if (typeof fn === 'function' && motionHandlers.indexOf(fn) === -1) {
+      motionHandlers.push(fn);
+    }
+  }
+  function dispatchMotion(m) {
+    for (const fn of motionHandlers) {
+      try { fn(m); } catch (e) { console.error('motion handler error', e); }
+    }
   }
 
   function focusedInput() {
@@ -160,5 +206,10 @@ const CARDPUTER = (() => {
     });
   }
 
-  return { init, supported };
+  function connected() {
+    return !!(device && device.gatt && device.gatt.connected);
+  }
+
+  return { init, supported, onMotion, connected, injectMotion };
 })();
+window.CARDPUTER = CARDPUTER;

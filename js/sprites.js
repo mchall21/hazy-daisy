@@ -33,6 +33,13 @@ const PAL = {
   's': '#FFC9D6',       // pink highlight
   't': '#F4D86A',       // blonde hair
   'u': '#D9B14A',       // blonde shadow
+  'v': '#2E7D9A',       // teal mermaid tail
+  'w': '#1F5A70',       // teal tail shadow
+  'x': '#5FD0E0',       // bright aqua / water
+  'y': '#3A2A6B',       // navy shirt (daddy)
+  'z': '#C75B8A',       // mauve dress (mommy)
+  'A': '#8E3F63',       // mauve shadow
+  'B': '#4A3520',       // dark brown beard/hair
 };
 
 function drawSprite(ctx, sprite, x, y, scale = 4) {
@@ -112,6 +119,158 @@ const SPRITE_HAZY = [
   '.....0bb0....0bb0....0bb0.......',
   '.....0000....0000....0000.......',
   '................................',
+];
+
+// Matthew (daddy) — 32x40. Short brown hair, beard, navy shirt.
+const SPRITE_MATTHEW = [
+  '................................',
+  '..........00000000..............',
+  '........00BBBBBBBB00............',
+  '.......0BBBBBBBBBBBB0...........',
+  '......0BBBBBBBBBBBBBB0..........',
+  '......0BBB00bbbbbb00BB0.........',
+  '......0BB0bbbbbbbbbb0B0.........',
+  '......0B0bbbbbbbbbbbb0..........',
+  '......0B0bbb00bbbb00bb0.........',
+  '......0B0bbb00bbbb00bb0.........',
+  '......0B0bbbbbbbbbbbbb0.........',
+  '......0B0bbbb0bbbb0bbb0.........',
+  '......0BB0bbb000000bb0..........',
+  '......0BBB0bbbbbbbbb0B0.........',
+  '.......0BBB00bbbb00BB0..........',
+  '........00BBBBBBBBBB00..........',
+  '..........0bb0..0bb0............',
+  '........0yyyyyyyyyyyy0..........',
+  '.......0yyyyyyyyyyyyyy0.........',
+  '......0yyyyyybbbbyyyyyy0........',
+  '......0yyyyybbbbbbyyyyy0........',
+  '.....0bb0yyyyyyyyyy0bb0.........',
+  '.....0bb0yyyyyyyyyy0bb0.........',
+  '.....0bb0yyyyyyyyyy0bb0.........',
+  '.....0bb00yyyyyyyy00bb0.........',
+  '.....0000.0yyyyyy0.0000.........',
+  '..........0yyyyy0..............',
+  '..........0yy0yy0..............',
+  '..........0yy0yy0..............',
+  '..........0kk0kk0..............',
+  '..........0kk0kk0..............',
+  '..........0kk0kk0..............',
+  '..........0kk0kk0..............',
+  '.........0kkk0kkk0.............',
+  '.........0kkk0kkk0.............',
+  '.........0000.0000.............',
+  '................................',
+  '................................',
+  '................................',
+  '................................',
+];
+
+// Audrey (mommy) — 32x40. Long brown hair, mauve dress.
+const SPRITE_AUDREY = [
+  '................................',
+  '..........00000000..............',
+  '........00aaaaaaaa00............',
+  '.......0aaaaaaaaaaaa0...........',
+  '......0aaaaaaaaaaaaaa0..........',
+  '.....0aaaaaaaaaaaaaaaa0.........',
+  '.....0aaa00bbbbbb00aaa0.........',
+  '.....0aa0bbbbbbbbbb0aa0.........',
+  '.....0aa0bbbbbbbbbbb0a0.........',
+  '.....0a0bbb00bbbb00bb0a0........',
+  '.....0a0bbb00bbbb00bb0a0........',
+  '.....0a0bbbbbbbbbbbbb0a0........',
+  '.....0a0bbbb0bbbb0bbb0a0........',
+  '.....0aa0bb0000000bb0aa0........',
+  '.....0aa0bbb0mm0bbbb0aa0........',
+  '.....0aaa00bbbbbb00aaa0.........',
+  '.....0aaaa00bbbb00aaaa0.........',
+  '......0aaa0bb00bb0aaa0..........',
+  '.......0aa0bb00bb0aa0...........',
+  '........0zzzzzzzzzz0............',
+  '.......0zzzzzzzzzzzz0...........',
+  '......0zzzzzzAAzzzzzzz0.........',
+  '.....0zzzzzzAAAAzzzzzzz0........',
+  '....0bb0zzzzzzzzzzzz0bb0........',
+  '....0bb0zzzzzzzzzzzz0bb0........',
+  '....0bb0zzzzAAAAzzzz0bb0........',
+  '....000zzzzzzzzzzzzzz000........',
+  '......0zzzzzzzzzzzzzz0..........',
+  '.....0zzzzzzzzzzzzzzzz0.........',
+  '.....0zzzzzzzzzzzzzzzz0.........',
+  '.....0AAAAAAAAAAAAAAAA0.........',
+  '......0bb0........0bb0..........',
+  '......0bb0........0bb0..........',
+  '......0kk0........0kk0..........',
+  '......0kk0........0kk0..........',
+  '.....0kkk0........0kkk0.........',
+  '.....0000..........0000.........',
+  '................................',
+  '................................',
+  '................................',
+];
+
+// Hazy as a mermaid — 32x40. Blonde hair, shell top, teal fish tail.
+const SPRITE_HAZY_MERMAID = [
+  '................................',
+  '............00000000............',
+  '..........00tttttttt00..........',
+  '.........0tttttttttttt0.........',
+  '........0tttttttttttttt0........',
+  '.......0tttttttttttttttt0.......',
+  '......0tttttttttttttttttt0......',
+  '.....0tttttttttttttttttttt0.....',
+  '.....0tttt00bbbbbbbb00tttt0.....',
+  '.....0ttt0bbbbbbbbbbbb0ttt0.....',
+  '.....0tt0bbbbbbbbbbbbbb0tt0.....',
+  '.....0tt0bbb00bbbb00bbb0tt0.....',
+  '.....0tt0bbb00bbbb00bbb0tt0.....',
+  '.....0tt0bbbbbbbbbbbbbb0tt0.....',
+  '......0t0bbb0bbbbbb0bbb0t0......',
+  '......0t0bbbb000000bbbb0t0......',
+  '......0tt00bbbbbbbbbb00tt0......',
+  '.......0ttt00bbbbbb00ttt0.......',
+  '........00tt00000000tt00........',
+  '..........0dd0....0dd0..........',
+  '.........04dd444444dd40.........',
+  '........0444d4ssss4d4440........',
+  '........044d4ssssss4d440........',
+  '........0444d4ssss4d4440........',
+  '.........044444dd444440.........',
+  '..........0vvvvvvvvvv0..........',
+  '.........0vvvvvvvvvvvv0.........',
+  '........0vvvvwwwwwwvvvvv0.......',
+  '........0vvvvvvvvvvvvvv0........',
+  '.........0vvvvwwwwvvvv0.........',
+  '..........0vvvvvvvvvv0..........',
+  '...........0vvvwwvvv0...........',
+  '............0vvvvvv0............',
+  '.............0vvvv0.............',
+  '............0wvvvvw0............',
+  '...........0vw0..0wv0...........',
+  '..........0vvw0..0wvv0..........',
+  '.........0wwww0..0wwww0.........',
+  '.........00000....00000.........',
+  '................................',
+];
+
+// Magical comb — 20x16. Gold comb with a glowing aqua jewel.
+const SPRITE_COMB = [
+  '....................',
+  '......0000000.......',
+  '....006666660......',
+  '...066xx66xx660.....',
+  '..066xxxxxxxx660....',
+  '..06xxxxxxxxxx60....',
+  '..066qqqqqqqq660....',
+  '..0666666666660.....',
+  '..06qqqqqqqqq60.....',
+  '..06q0q0q0q0q60.....',
+  '..06q0q0q0q0q60.....',
+  '..06q0q0q0q0q60.....',
+  '..06q0q0q0q0q60.....',
+  '..00q00q00q00q0.....',
+  '...0..0..0..0.......',
+  '....................',
 ];
 
 // Pickles the dog — 28x20. Floppy ears, cream body, tan ear+spot, smiling.
@@ -335,8 +494,15 @@ function drawScene(ctx, scene) {
   // characters
   const t = performance.now() / 200;
   const bob = Math.sin(t) > 0 ? 0 : -4;
+  if (scene.matthew) {
+    drawSprite(ctx, SPRITE_MATTHEW, scene.matthew.x, scene.matthew.y + bob, scene.matthew.s || 4);
+  }
+  if (scene.audrey) {
+    drawSprite(ctx, SPRITE_AUDREY, scene.audrey.x, scene.audrey.y - bob, scene.audrey.s || 4);
+  }
   if (scene.hazy) {
-    drawSprite(ctx, SPRITE_HAZY, scene.hazy.x, scene.hazy.y + bob, scene.hazy.s || 5);
+    const hazySprite = scene.hazy.mermaid ? SPRITE_HAZY_MERMAID : SPRITE_HAZY;
+    drawSprite(ctx, hazySprite, scene.hazy.x, scene.hazy.y + bob, scene.hazy.s || 5);
     if (scene.hazy.crown) {
       drawSprite(ctx, SPRITE_CROWN, scene.hazy.x + 30, scene.hazy.y + bob - 30, scene.hazy.s || 5);
     }
@@ -344,6 +510,9 @@ function drawScene(ctx, scene) {
   if (scene.pickles) {
     const sprite = scene.pickles.unicorn ? SPRITE_PICKLES_UNICORN : SPRITE_PICKLES;
     drawSprite(ctx, sprite, scene.pickles.x, scene.pickles.y - bob, scene.pickles.s || 5);
+  }
+  if (scene.comb) {
+    drawSprite(ctx, SPRITE_COMB, scene.comb.x, scene.comb.y + bob, scene.comb.s || 4);
   }
   // sparkles
   if (scene.sparkles) {
@@ -359,4 +528,5 @@ window.SPRITES = {
   SPRITE_CLAUDE, SPRITE_HAZY, SPRITE_PICKLES, SPRITE_PICKLES_UNICORN,
   SPRITE_TIARA, SPRITE_HEART, SPRITE_STAR, SPRITE_SPARKLE,
   SPRITE_CASTLE, SPRITE_CLOUD, SPRITE_TREE, SPRITE_CROWN,
+  SPRITE_MATTHEW, SPRITE_AUDREY, SPRITE_HAZY_MERMAID, SPRITE_COMB,
 };

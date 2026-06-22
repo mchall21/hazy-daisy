@@ -10,6 +10,9 @@ window.APP = (() => {
   function goToMenu() {
     FOLLOW.stop();
     MYWORDS.stop();
+    THEREMIN.stop();
+    DANCE.stop();
+    WALKIE.stop();
     showScreen('menu');
     startMenuLoop();
   }
@@ -59,6 +62,9 @@ window.APP = (() => {
   function init() {
     FOLLOW.init();
     MYWORDS.init();
+    THEREMIN.init();
+    DANCE.init();
+    WALKIE.init();
     document.querySelectorAll('[data-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.mode;
@@ -66,9 +72,21 @@ window.APP = (() => {
         if (mode === 'follow') {
           showScreen('follow');
           FOLLOW.start(window.STORY_HAZY);
+        } else if (mode === 'mermaid') {
+          showScreen('follow');
+          FOLLOW.start(window.STORY_MERMAID);
         } else if (mode === 'words') {
           showScreen('words');
           MYWORDS.start();
+        } else if (mode === 'theremin') {
+          showScreen('theremin');
+          THEREMIN.start();
+        } else if (mode === 'dance') {
+          showScreen('dance');
+          DANCE.start();
+        } else if (mode === 'walkie') {
+          showScreen('walkie');
+          WALKIE.start();
         }
       });
     });

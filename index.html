@@ -11,8 +11,12 @@
     <h1 class="title">Hazy Daisy</h1>
     <canvas id="menu-sprite" width="240" height="300"></canvas>
     <div class="menu-buttons">
-      <button class="big-btn" data-mode="follow">Follow Along</button>
+      <button class="big-btn" data-mode="follow">Princess Story</button>
+      <button class="big-btn" data-mode="mermaid">Mermaid Story</button>
       <button class="big-btn" data-mode="words">My Words</button>
+      <button class="big-btn" data-mode="theremin">🎵 Theremin</button>
+      <button class="big-btn" data-mode="dance">💃 Let's Dance</button>
+      <button class="big-btn" data-mode="walkie">📻 Walkie</button>
     </div>
     <p class="subtitle">Type along to read &amp; learn!</p>
     <div class="cardputer-row">
@@ -37,13 +41,49 @@
     <div class="discovered">Words you know: <span id="discovered-count">0</span></div>
   </div>
 
+  <div id="theremin" class="screen hidden">
+    <button class="back-btn" data-back>&larr; Menu</button>
+    <h2 class="game-title">Electric Theremin</h2>
+    <canvas id="theremin-canvas" width="640" height="420"></canvas>
+    <p class="game-hint">Move up for high notes, down for low notes! 🎵</p>
+  </div>
+
+  <div id="dance" class="screen hidden">
+    <button class="back-btn" data-back>&larr; Menu</button>
+    <h2 class="game-title">Let's Dance!</h2>
+    <div class="dance-hud">
+      <span id="dance-song"></span>
+      <span>Moves: <b id="dance-score">0</b></span>
+    </div>
+    <canvas id="dance-canvas" width="640" height="420"></canvas>
+    <div class="dance-pad">
+      <button class="dance-btn" data-dance-dir="left">⬅️</button>
+      <button class="dance-btn" data-dance-dir="down">⬇️</button>
+      <button class="dance-btn" data-dance-dir="up">⬆️</button>
+      <button class="dance-btn" data-dance-dir="right">➡️</button>
+    </div>
+  </div>
+
+  <div id="walkie" class="screen hidden">
+    <button class="back-btn" data-back>&larr; Menu</button>
+    <h2 class="game-title">📻 Walkie-Talkie</h2>
+    <div id="walkie-status" class="walkie-status">Connecting…</div>
+    <button id="walkie-talk" class="walkie-talk">HOLD<br>TO<br>TALK</button>
+    <p id="walkie-hint" class="game-hint">Hold the button and talk to Hazel! Let go to send.</p>
+  </div>
+
   <script src="js/animations.js"></script>
   <script src="js/sprites.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/words.js"></script>
   <script src="js/stories/hazy-daisy-princess.js"></script>
+  <script src="js/stories/hazy-mermaid-comb.js"></script>
   <script src="js/follow-along.js"></script>
   <script src="js/my-words.js"></script>
+  <script src="js/games/songs.js"></script>
+  <script src="js/games/theremin.js"></script>
+  <script src="js/games/dance.js"></script>
+  <script src="js/games/walkie.js"></script>
   <script src="js/cardputer-link.js"></script>
   <script src="js/app.js"></script>
 </body>

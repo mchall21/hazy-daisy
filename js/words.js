@@ -2,7 +2,8 @@
 // Sources: Dolch sight words (pre-K, K, 1st), common nouns by category, simple verbs.
 
 const PROPER_NOUNS = new Set([
-  'hazy', 'daisy', 'hazel', 'pickles', 'mommy', 'mama', 'mom', 'daddy', 'dada', 'dad'
+  'hazy', 'daisy', 'hazel', 'pickles', 'mommy', 'mama', 'mom', 'daddy', 'dada', 'dad',
+  'matthew', 'audrey'
 ]);
 
 // Tier 1 — simplest sight words & 2-3 letter words

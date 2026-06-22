@@ -257,6 +257,113 @@ canvas {
   font-size: 28px;
 }
 
+/* Game screens (theremin + dance) */
+.game-title {
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--coral);
+  text-shadow: 3px 3px 0 var(--gold), 6px 6px 0 var(--ink);
+  margin-bottom: 16px;
+}
+
+.game-hint {
+  margin-top: 16px;
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--brown);
+  text-align: center;
+}
+
+#theremin-canvas, #dance-canvas {
+  touch-action: none; /* let us handle drag/tilt without the page scrolling */
+  cursor: crosshair;
+  max-width: 92vw;
+}
+
+.dance-hud {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: clamp(20px, 3vw, 28px);
+  color: var(--ink);
+  margin-bottom: 12px;
+  min-height: 1.4em;
+}
+.dance-hud b { color: var(--coral); }
+#dance-combo { color: #b03030; font-weight: bold; }
+
+.dance-pad {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.dance-btn {
+  font-size: 40px;
+  width: 84px;
+  height: 84px;
+  background: var(--lavender);
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.dance-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--gold);
+}
+
+/* Walkie-talkie screen */
+.walkie-status {
+  margin: 8px 0 28px;
+  font-size: clamp(20px, 3.5vw, 30px);
+  font-weight: bold;
+  color: var(--brown);
+  text-align: center;
+  min-height: 1.4em;
+  padding: 8px 20px;
+  border-radius: 12px;
+}
+.walkie-status[data-kind="ok"] { color: #2a7a2a; }
+.walkie-status[data-kind="wait"] { color: var(--coral-dark); }
+.walkie-status[data-kind="err"] { color: #b03030; }
+
+.walkie-talk {
+  font-family: inherit;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: bold;
+  line-height: 1.1;
+  color: var(--cream);
+  background: var(--coral);
+  border: 8px solid var(--ink);
+  border-radius: 50%;
+  width: min(280px, 70vw);
+  height: min(280px, 70vw);
+  box-shadow: 8px 8px 0 var(--ink);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.1s;
+}
+.walkie-talk:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.walkie-talk:active,
+.walkie-talk.recording {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--pink);
+}
+.walkie-talk.recording {
+  animation: walkie-pulse 0.7s ease-in-out infinite;
+}
+@keyframes walkie-pulse {
+  0%, 100% { background: var(--pink); }
+  50% { background: var(--coral-dark); }
+}
+
 /* Floating animation overlay */
 .fx-layer {
   position: fixed;
